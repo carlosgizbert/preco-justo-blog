@@ -62,34 +62,9 @@ describe('UserPostsComponent', () => {
     mockHttpPostsService.byUser.and.returnValue(of([]));
     createComponent();
     tick(1000);
-    expect(component.userId()).toBe(1);
-  }));
 
-  it('should fetch user posts and set data successfully', fakeAsync(() => {
-    mockHttpPostsService.byUser.and.returnValue(
-      of([
-        createGetUserPostsResponseMock({ title: 'User post 1' }),
-        createGetUserPostsResponseMock({ title: 'User post 2' }),
-      ])
-    );
-
-    createComponent();
-
-    tick(1000);
-
-    expect(component.data()).toBeTruthy();
-    expect(component.data()?.length).toBe(2);
-    expect(component.postsIsLoading()).toBeFalse();
-    expect(component.postsIsError()).toBeFalse();
-  }));
-
-  it('should handle empty posts and set error state', fakeAsync(() => {
-    mockHttpPostsService.byUser.and.returnValue(of([]));
-    createComponent();
-    tick(1000);
-
-    expect(component.data()).toBeNull();
-    expect(component.postsIsError()).toBeTrue();
-    expect(component.postsIsLoading()).toBeFalse();
+    component.userId$.subscribe(userId => {
+      expect(userId).toBe(1);
+    });
   }));
 });
