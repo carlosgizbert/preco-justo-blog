@@ -1,13 +1,19 @@
-<footer class="border-t border-slate-200 mt-20">
+<footer class="border-t border-slate-200 mt-20" role="contentinfo" aria-label="Rodapé do site">
   <app-container>
     <div class="max-w-7xl mx-auto py-12 flex flex-col md:flex-row items-center justify-between gap-6">
 
       <div class="flex flex-col items-center md:items-start text-center md:text-left">
-        <h2 class="text-xl font-bold text-slate-800">Preço Justo blog</h2>
+        <h2 class="text-xl font-bold text-primary-800">Preço Justo blog</h2>
       </div>
 
-      <nav class="flex gap-6">
-        <a href="https://www.linkedin.com/in/gizbert/" target="_blank" class="hover:underline text-slate-500 text-sm hover:text-slate-700 transition-colors">
+      <nav class="flex gap-6" role="navigation" aria-label="Links externos">
+        <a
+          href="https://www.linkedin.com/in/gizbert/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hover:underline text-primary-500 text-sm hover:text-primary-700 transition-colors"
+          aria-label="LinkedIn do desenvolvedor Carlos Gizbert (abre em nova aba)"
+        >
           desenvolvido por Carlos Gizbert
         </a>
       </nav>
