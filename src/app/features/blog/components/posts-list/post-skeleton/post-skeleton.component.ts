@@ -1,0 +1,14 @@
+import { Component } from '@angular/core';
+
+@Component({
+  selector: 'app-post-skeleton',
+  imports: [],
+  template: `
+    <article class="animate-pulse flex flex-col space-y-4">
+      <div class="bg-slate-300 rounded-md h-48 w-full"></div>
+      <div class="bg-slate-300 rounded h-6 w-3/4"></div>
+      <div class="bg-slate-300 rounded h-4 w-full"></div>
+    </article>
+  `,
+})
+export class PostSkeletonComponent {}
