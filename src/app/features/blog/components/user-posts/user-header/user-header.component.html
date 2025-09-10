@@ -1,0 +1,31 @@
+<header class="flex flex-col gap-8" role="banner" aria-label="Informações do usuário">
+  @if (isLoading) {
+  <div class="flex items-center gap-4 animate-pulse" aria-label="Carregando informações do usuário">
+    <div class="h-16 w-16 bg-slate-300 rounded-full" role="img" aria-label="Avatar do usuário carregando"></div>
+    <div class="flex flex-col">
+      <div class="h-6 w-40 bg-slate-300 rounded" aria-hidden="true"></div>
+      <div class="h-4 w-24 bg-slate-300 rounded mt-2" aria-hidden="true"></div>
+      <div class="h-4 w-32 bg-slate-300 rounded mt-2" aria-hidden="true"></div>
+    </div>
+  </div>
+  } @else {
+  <div class="flex items-center gap-4">
+    <div
+      class="h-16 w-16 rounded-full bg-slate-800 flex items-center justify-center text-white text-xl font-bold uppercase"
+      role="img"
+      [attr.aria-label]="'Avatar do usuário ' + userData?.name"
+    >
+      {{ userData?.name?.charAt(0) }}
+    </div>
+    <div class="flex flex-col">
+      <h2 class="text-xl font-semibold text-slate-900">{{ userData?.name }}</h2>
+      <p class="text-sm text-primary-500" aria-label="Nome de usuário">
+        {{ "@" + userData?.username?.toLowerCase() }}
+      </p>
+      <p class="text-sm text-primary-500" aria-label="Email do usuário">
+        {{ userData?.email?.toLocaleLowerCase() }}
+      </p>
+    </div>
+  </div>
+  }
+</header>

@@ -1,0 +1,28 @@
+<nav class="flex justify-center gap-4 m-4 my-12" role="navigation" aria-label="Navegação de páginas">
+  <button
+    class="px-4 py-2 rounded-md bg-slate-800 disabled:bg-slate-300 text-white text-sm hover:bg-slate-900 transition cursor-pointer disabled:cursor-not-allowed select-none"
+    (click)="prev.emit()"
+    [disabled]="current === 1"
+    [attr.aria-label]="'Ir para página anterior' + (current > 1 ? ' (página ' + (current - 1) + ')' : '')"
+    type="button"
+  >
+    Anterior
+  </button>
+  <div
+    class="flex select-none items-center px-4 py-2 text-primary-700 text-sm"
+    role="status"
+    aria-live="polite"
+    aria-label="Página atual"
+  >
+    Página {{ current }} de {{ total }}
+  </div>
+  <button
+    class="px-4 py-2 rounded-md bg-slate-800 disabled:bg-slate-300 text-white text-sm hover:bg-slate-900 transition cursor-pointer disabled:cursor-not-allowed select-none"
+    (click)="next.emit()"
+    [disabled]="current === total"
+    [attr.aria-label]="'Ir para próxima página' + (current < total ? ' (página ' + (current + 1) + ')' : '')"
+    type="button"
+  >
+    Próxima
+  </button>
+</nav>

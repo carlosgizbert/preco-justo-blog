@@ -1,0 +1,51 @@
+<app-container>
+  <div class="my-10 flex flex-col gap-6">
+    @if (userPostsState$ | async; as state) {
+    <app-user-header [userData]="state.userData" [isLoading]="state.isLoading"></app-user-header>
+    <hr class="border-slate-100 border-1" aria-hidden="true" />
+    @if (state.isLoading) {
+    <app-user-posts-skeleton></app-user-posts-skeleton>
+    } @else if (state.isError) {
+    <div
+      class="border-slate-200 border-1 rounded-sm w-full flex flex-col gap-6 justify-center items-center py-12"
+      role="alert"
+      aria-live="polite"
+      aria-label="Erro ao carregar dados do usuário"
+    >
+      <p class="text-md text-primary-500">Usuário não encontrado.</p>
+      <a routerLink="/" aria-label="Voltar para página inicial">
+        <button
+          class="w-full md:w-auto px-4 py-3 cursor-pointer rounded-lg bg-slate-800 text-white text-sm hover:bg-slate-900 transition"
+          type="button"
+        >
+          Voltar para página inicial
+        </button>
+      </a>
+    </div>
+    } @else {
+    <header class="flex flex-col gap-8">
+      <h1 class="text-2xl font-medium">Publicações do usuário ({{ state.posts?.length }})</h1>
+    </header>
+    <section class="flex flex-col gap-4" aria-label="Lista de publicações do usuário">
+      @for (post of state.posts; track $index) {
+      <a
+        class="cursor-pointer hover:underline"
+        [routerLink]="['/posts/', post.id]"
+        [attr.aria-label]="'Ler publicação: ' + post.title"
+      >
+        <article class="flex flex-col items-start gap-2">
+          <header class="flex flex-col gap-3">
+            <h2 class="text-sm font-medium">{{ post.title | titlecase }}</h2>
+          </header>
+          <p class="text-sm">
+            {{ post.body | titlecase }}
+          </p>
+        </article>
+      </a>
+      <hr class="border-slate-200" aria-hidden="true" />
+      }
+    </section>
+    <p class="mx-auto text-sm text-primary-500" aria-label="Indicador de fim da lista">Final da lista</p>
+    } }
+  </div>
+</app-container>
